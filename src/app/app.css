@@ -1,0 +1,80 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  /* Loader global : plein écran jusqu’à appReady */
+  .app-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: var(--notion-bg-primary, #fff);
+    color: var(--notion-text-primary, #333);
+  }
+  
+  .app-loader-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--notion-border, #e0e0e0);
+    border-top-color: var(--notion-accent, #2383e2);
+    border-radius: 50%;
+    animation: app-loader-spin 0.9s linear infinite;
+  }
+  
+  .app-loader-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  
+  @keyframes app-loader-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .main-content {
+    margin-left: 240px;
+    margin-top: calc(52px + env(safe-area-inset-top, 0));
+    min-height: calc(100vh - 52px - env(safe-area-inset-top, 0));
+    background: var(--notion-bg-secondary);
+    transition: margin-left 100ms ease-in 0s, margin-right 100ms ease-in 0s;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+  
+  .main-content.no-sidebar {
+    margin-left: 0;
+    margin-top: 0;
+    min-height: 100vh;
+  }
+  
+  /* RTL : marge droite au lieu de gauche (complément à styles.css) */
+  :host-context(html[dir="rtl"]) .main-content.no-sidebar {
+    margin-right: 0;
+  }
+  
+  /* NOTE: on laisse la largeur en "auto" pour éviter les décalages/coupures
+     quand `margin-left` change (sidebar ouverte/fermée). */
+  
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .main-content {
+      margin-left: 48px;
+    }
+  }
+  
+  /* Mobile */
+  @media (max-width: 768px) {
+    .main-content {
+      margin-left: 0;
+      margin-top: 52px;
+    }
+  }
+  
+  

@@ -1,0 +1,271 @@
+<div class="tasks-page">
+  <header class="tasks-header">
+    <div class="tasks-header-inner">
+      <div class="tasks-header-title-wrap">
+        <span class="tasks-header-icon" aria-hidden="true">✓</span>
+        <div>
+          <h1 class="tasks-title">Tasks</h1>
+          <p class="tasks-subtitle">Manage and track your tasks</p>
+        </div>
+      </div>
+      <div class="tasks-actions">
+        <button type="button" class="btn btn-view"
+          (click)="viewMode = viewMode === 'kanban' ? 'list' : 'kanban'">
+          <span class="btn-view-icon">{{ viewMode === 'kanban' ? '📋' : '📊' }}</span>
+          {{ viewMode === 'kanban' ? 'List View' : 'Kanban View' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="navigateToCalendar()">📅 Calendar</button>
+        <button type="button" class="btn btn-primary btn-create" (click)="openCreateForm()">
+          <span class="btn-create-icon">+</span> Create Task
+        </button>
+      </div>
+    </div>
+  </header>
+
+  @if (isLoading) {
+    <div class="state-msg">Loading tasks...</div>
+  }
+  @if (apiError) {
+    <div class="state-msg error">{{ apiError }}</div>
+  }
+
+  <!-- Search & Filters -->
+  <div class="search-filters-bar">
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </span>
+      <input type="text" class="search-input" [(ngModel)]="searchQuery"
+        (input)="applyFilters()" placeholder="Search tasks..." aria-label="Search tasks">
+    </div>
+    <div class="filters-divider"></div>
+    <div class="filters-row">
+      <div class="filter-item">
+        <select [(ngModel)]="filter" (change)="applyFilters()" class="filter-select">
+          <option value="all">All Statuses</option>
+          <option value="todo">To Do</option>
+          <option value="in-progress">In Progress</option>
+          <option value="in-review">In Review</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div class="filter-item">
+        <select [(ngModel)]="priorityFilter" (change)="applyFilters()" class="filter-select">
+          <option value="all">All Priorities</option>
+          <option value="highest">Highest</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+          <option value="lowest">Lowest</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  @if (showAddForm) {
+    <div class="modal-overlay" (click)="closeTaskModal()">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ modalTitle }}</h3>
+          <button class="modal-close" (click)="closeTaskModal()">✕</button>
+        </div>
+        <form (ngSubmit)="saveTask()">
+          <div class="form-group">
+            <label>Task Title *</label>
+            <input type="text" [(ngModel)]="form.title" name="title" placeholder="Enter task title" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea [(ngModel)]="form.description" name="description" rows="3" placeholder="Enter description"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Status</label>
+              <select [(ngModel)]="form.status" name="status">
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="in-review">In Review</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Priority</label>
+              <select [(ngModel)]="form.priority" name="priority">
+                @for (p of priorityOptions; track p.value) {
+                  <option [value]="p.value">{{ p.label }}</option>
+                }
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Assignee</label>
+              <input type="text" [(ngModel)]="form.assignee" name="assignee" placeholder="Enter assignee name">
+            </div>
+            <div class="form-group">
+              <label>Story Points</label>
+              <input type="number" [(ngModel)]="form.storyPoints" name="storyPoints" min="0" max="100">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Labels</label>
+              <input type="text" [(ngModel)]="form.labelsInput" name="labels" placeholder="e.g. bug, feature">
+            </div>
+            <div class="form-group">
+              <label>Due Date</label>
+              <input type="date" [(ngModel)]="form.dueDate" name="dueDate">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeTaskModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Kanban View -->
+  @if (viewMode === 'kanban') {
+    <div class="kanban-board">
+      @for (column of statusColumns; track column.id) {
+        <div class="kanban-column"
+          (dragover)="onDragOver($event)" (drop)="onDrop($event, column.id)">
+          <div class="column-header" [style.border-left-color]="column.color">
+            <h3>{{ column.label }}</h3>
+            <span class="task-count">{{ getTasksForStatus(column.id).length }}</span>
+          </div>
+          <div class="column-content">
+            @for (task of getTasksForStatus(column.id); track task.id) {
+              <div class="task-card"
+                [ngClass]="'task-card-priority-' + (task.priority || 'medium')"
+                draggable="true"
+                (dragstart)="onDragStart(task)"
+                (dragend)="onDragEnd()"
+                [class.dragging]="draggedTask?.id === task.id">
+                <div class="task-card-header">
+                  <div class="task-id">{{ task.id.substring(0, 8) }}</div>
+                  <div class="task-actions">
+                    <button class="icon-btn" (click)="editTask(task)" title="Edit">✏️</button>
+                    <button class="icon-btn" (click)="deleteTask(task)" title="Delete">🗑️</button>
+                  </div>
+                </div>
+                <h4 class="task-title">{{ task.title }}</h4>
+                @if (task.description) {
+                  <p class="task-description">{{ task.description }}</p>
+                }
+                <div class="task-meta">
+                  <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
+                    {{ getPriorityLabel(task.priority) }}
+                  </span>
+                  @if (task.storyPoints) {
+                    <span class="story-points">⚡ {{ task.storyPoints }}</span>
+                  }
+                </div>
+                <div class="task-footer">
+                  @if (task.labels && task.labels.length > 0) {
+                    <div class="task-labels">
+                      @for (label of task.labels; track label) {
+                        <span class="label">{{ label }}</span>
+                      }
+                    </div>
+                  }
+                  @if (task.assignee) {
+                    <div class="task-assignee">
+                      <span class="assignee-avatar">{{ task.assignee.charAt(0).toUpperCase() }}</span>
+                      <span class="assignee-name">{{ task.assignee }}</span>
+                    </div>
+                  }
+                  @if (task.dueDate) {
+                    <div class="due-date">📅 {{ task.dueDate | date:'shortDate' }}</div>
+                  }
+                </div>
+              </div>
+            } @empty {
+              <div class="empty-column">No tasks</div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- List View -->
+  @if (viewMode === 'list') {
+    <div class="list-view">
+      <table class="tasks-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Assignee</th>
+            <th>Labels</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (task of filteredTasks; track task.id) {
+            <tr class="table-row">
+              <td class="task-id-cell">{{ task.id.substring(0, 8) }}</td>
+              <td class="task-title-cell">
+                <strong>{{ task.title }}</strong>
+                @if (task.description) {
+                  <small>{{ task.description }}</small>
+                }
+              </td>
+              <td>
+                <span class="status-badge" [style.background-color]="getStatusColor(task.status)">
+                  {{ getStatusLabel(task.status) }}
+                </span>
+              </td>
+              <td>
+                <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">
+                  {{ getPriorityLabel(task.priority) }}
+                </span>
+              </td>
+              <td>
+                @if (task.assignee) {
+                  <span class="task-assignee">
+                    <span class="assignee-avatar">{{ task.assignee.charAt(0).toUpperCase() }}</span>
+                    {{ task.assignee }}
+                  </span>
+                } @else {
+                  <span class="no-assignee">—</span>
+                }
+              </td>
+              <td>
+                @if (task.labels && task.labels.length > 0) {
+                  @for (label of task.labels; track label) {
+                    <span class="label">{{ label }}</span>
+                  }
+                } @else {
+                  —
+                }
+              </td>
+              <td>
+                @if (task.dueDate) {
+                  {{ task.dueDate | date:'shortDate' }}
+                } @else {
+                  —
+                }
+              </td>
+              <td class="actions-cell">
+                <button class="icon-btn" (click)="editTask(task)" title="Edit">✏️</button>
+                <button class="icon-btn" (click)="deleteTask(task)" title="Delete">🗑️</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="empty-state">No tasks found</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

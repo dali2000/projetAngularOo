@@ -1,0 +1,33 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 16px;
+}
+
+h1 {
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--notion-text-primary);
+  margin: 0;
+}
+
+p {
+  font-size: 20px;
+  color: var(--notion-text-secondary);
+  margin: 0;
+}
+
+a {
+  margin-top: 8px;
+  padding: 8px 20px;
+  background: var(--notion-text-primary);
+  color: white;
+  border-radius: var(--notion-radius);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+a:hover { opacity: 0.8; }

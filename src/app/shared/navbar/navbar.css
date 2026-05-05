@@ -1,0 +1,715 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    height: 52px;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    padding-top: env(safe-area-inset-top, 0);
+    background: var(--notion-bg);
+    border-bottom: 1px solid var(--notion-border);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+  }
+  
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+    transition: margin-left 100ms ease-in 0s;
+  }
+  
+  .menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--notion-text-primary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 10px;
+    transition: background 0.2s, color 0.2s;
+    flex-shrink: 0;
+  }
+  
+  .menu-btn:hover {
+    background: var(--notion-bg-hover);
+  }
+  
+  @media (max-width: 768px) {
+    .menu-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    .navbar-left {
+      margin-left: 0;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .navbar {
+      padding: 0 8px;
+    }
+  
+    .navbar-left {
+      margin-left: 48px;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+    }
+  
+    .brand {
+      font-size: 13px;
+      padding: 4px 6px;
+      white-space: nowrap;
+    }
+  
+    .badge {
+      display: none;
+    }
+  
+    .navbar-right {
+      gap: 2px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+  
+    .profile .name {
+      display: none;
+    }
+  
+    /* Widget météo compact sur mobile */
+    .weather-widget {
+      display: flex !important;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      min-width: 0;
+      flex-shrink: 0;
+      max-width: 120px;
+    }
+  
+    .weather-widget .weather-info {
+      display: none;
+    }
+  
+    .weather-widget .weather-icon {
+      font-size: 16px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+  
+    .weather-widget .weather-temp {
+      display: none;
+    }
+  
+    .weather-widget .weather-temp-mobile {
+      display: inline !important;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--notion-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+  
+    .weather-widget .weather-city {
+      display: none;
+    }
+  
+    .weather-loading {
+      font-size: 10px;
+      padding: 4px 6px;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .navbar {
+      padding: 0 4px;
+    }
+  
+    .navbar-left {
+      margin-left: 40px;
+      gap: 4px;
+    }
+  
+    .brand {
+      font-size: 12px;
+      padding: 4px;
+    }
+  
+    /* Version encore plus compacte pour petit mobile */
+    .weather-widget {
+      padding: 3px 6px;
+      gap: 3px;
+      max-width: 90px;
+    }
+  
+    .weather-widget .weather-icon {
+      font-size: 14px;
+    }
+  
+    .weather-widget .weather-temp-mobile {
+      font-size: 11px;
+    }
+  
+    .weather-loading {
+      font-size: 9px;
+      padding: 3px 5px;
+      max-width: 60px;
+    }
+  
+    .icon-btn {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+    }
+  
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+  
+    .avatar {
+      width: 20px;
+      height: 20px;
+      font-size: 10px;
+    }
+  }
+  
+  .brand {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--notion-text-primary);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: -0.02em;
+  }
+  
+  .brand:hover {
+    background: var(--notion-bg-hover);
+  }
+  
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(37, 99, 235, 0.1) 100%);
+    color: var(--notion-blue, #2563eb);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+  
+  .nav-links {
+    display: none; /* Hide nav links in navbar when sidebar is present */
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: var(--notion-text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 4px 8px;
+    border-radius: var(--notion-radius);
+    transition: background 20ms ease-in 0s;
+    position: relative;
+  }
+  
+  .nav-links a:hover {
+    background: var(--notion-bg-hover);
+    color: var(--notion-text-primary);
+  }
+  
+  .nav-links a.active {
+    color: var(--notion-text-primary);
+    font-weight: 500;
+    background: var(--notion-bg-hover);
+  }
+  
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  
+  .weather-widget {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--notion-bg-tertiary);
+    border-radius: 10px;
+    border: 1px solid var(--notion-border);
+    transition: background 0.2s, border-color 0.2s;
+    cursor: default;
+    min-width: 0;
+    flex-shrink: 1;
+    max-width: 100%;
+  }
+  
+  .weather-widget:hover {
+    background: var(--notion-bg-hover);
+    border-color: var(--notion-border-hover);
+  }
+  
+  .weather-icon {
+    font-size: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  
+  .weather-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  
+  .weather-temp {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--notion-text-primary);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .weather-temp-mobile {
+    display: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .weather-city {
+    font-size: 10px;
+    color: var(--notion-text-tertiary);
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .weather-loading {
+    font-size: 11px;
+    color: var(--notion-text-secondary);
+    padding: 4px 8px;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  
+  /* Tablette : version compacte (icône + temp) dès 992px pour éviter débordement */
+  @media (max-width: 992px) {
+    .weather-widget {
+      padding: 4px 8px;
+      gap: 6px;
+    }
+  
+    .weather-widget .weather-info {
+      display: none;
+    }
+  
+    .weather-widget .weather-temp {
+      display: none;
+    }
+  
+    .weather-widget .weather-temp-mobile {
+      display: inline !important;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--notion-text-primary);
+    }
+  
+    .weather-widget .weather-city {
+      display: none;
+    }
+  
+    .weather-icon {
+      font-size: 16px;
+    }
+  }
+  
+  /* Le widget météo est maintenant visible sur mobile avec une version compacte */
+  
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--notion-text-secondary);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  
+  .icon-btn:hover {
+    background: var(--notion-bg-hover);
+    color: var(--notion-text-primary);
+  }
+  
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  /* Icône thème toujours visible dans tous les thèmes (clair, sombre, bleu, forêt, violet) */
+  .theme-toggle-btn,
+  .theme-toggle-btn:hover {
+    color: var(--notion-text-primary) !important;
+  }
+  
+  .theme-toggle-btn svg {
+    color: inherit;
+  }
+  
+  /* Sélecteur de langue */
+  .lang-container {
+    position: relative;
+  }
+  
+  .lang-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: var(--notion-bg);
+    border: 1px solid var(--notion-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    min-width: 150px;
+    z-index: 1001;
+    overflow: hidden;
+    animation: fadeIn 0.2s ease-out;
+  }
+  
+  .lang-dropdown .lang-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    padding: 10px 14px;
+    color: var(--notion-text-primary);
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    text-align: left;
+    transition: background 0.2s;
+  }
+  
+  .lang-dropdown .lang-item:hover {
+    background: var(--notion-bg-hover);
+  }
+  
+  .lang-dropdown .lang-item.active {
+    background: var(--notion-bg-hover);
+    font-weight: 600;
+  }
+  
+  .lang-dropdown .lang-label {
+    flex: 1;
+  }
+  
+  .lang-dropdown .lang-code {
+    font-size: 11px;
+    color: var(--notion-text-tertiary);
+    font-weight: 500;
+  }
+  
+  .profile-container {
+    position: relative;
+  }
+  
+  .profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    border: 1px solid transparent;
+  }
+  
+  .profile:hover {
+    background: var(--notion-bg-hover);
+    border-color: var(--notion-border-hover);
+  }
+  
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    font-weight: 600;
+    font-size: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  
+  .avatar.has-photo {
+    padding: 0;
+  }
+  
+  .avatar .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  /* Dark Mode */
+  .dark-theme .avatar {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: #fff !important;
+  }
+  
+  .name {
+    color: var(--notion-text-primary);
+    font-weight: 500;
+    font-size: 14px;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  
+  .dropdown-arrow {
+    color: var(--notion-text-tertiary);
+    transition: transform 20ms ease-in 0s;
+    flex-shrink: 0;
+  }
+  
+  .profile:hover .dropdown-arrow {
+    color: var(--notion-text-secondary);
+  }
+  
+  .profile-container:hover .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+  
+  .profile-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: var(--notion-bg);
+    border: 1px solid var(--notion-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    min-width: 180px;
+    z-index: 1001;
+    overflow: hidden;
+    animation: fadeIn 0.2s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    color: var(--notion-text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+  }
+  
+  .dropdown-item:hover {
+    background: var(--notion-bg-hover);
+  }
+  
+  .dropdown-item svg {
+    color: var(--notion-text-secondary);
+    flex-shrink: 0;
+  }
+  
+  .dropdown-item:hover svg {
+    color: var(--notion-text-primary);
+  }
+  
+  .dropdown-item span {
+    flex: 1;
+  }
+  
+  @media (max-width: 768px) {
+    .profile-dropdown {
+      right: -8px;
+      min-width: 140px;
+    }
+  }
+  
+  /* ---------- RTL (langue arabe) : inversion complète de la navbar ---------- */
+  /* Quand html a lang="ar" ou dir="rtl" → forcer l’inversion (logo/météo à droite, profil à gauche) */
+  :host-context(html[lang="ar"]) .navbar,
+  :host-context(html[dir="rtl"]) .navbar,
+  .navbar.navbar-rtl,
+  .navbar[dir="rtl"] {
+    flex-direction: row-reverse !important;
+  }
+  
+  :host-context(html[lang="ar"]) .navbar-left,
+  :host-context(html[dir="rtl"]) .navbar-left,
+  .navbar.navbar-rtl .navbar-left,
+  .navbar[dir="rtl"] .navbar-left {
+    flex-direction: row-reverse !important;
+    margin-left: 0 !important;
+    transition: margin-right 100ms ease-in 0s;
+  }
+  
+  :host-context(html[lang="ar"]) .navbar-right,
+  :host-context(html[dir="rtl"]) .navbar-right,
+  .navbar.navbar-rtl .navbar-right,
+  .navbar[dir="rtl"] .navbar-right {
+    flex-direction: row-reverse !important;
+  }
+  
+  :host-context(html[lang="ar"]) .weather-widget,
+  :host-context(html[dir="rtl"]) .weather-widget,
+  .navbar.navbar-rtl .weather-widget,
+  .navbar[dir="rtl"] .weather-widget {
+    flex-direction: row-reverse !important;
+  }
+  
+  :host-context(html[lang="ar"]) .weather-info,
+  :host-context(html[dir="rtl"]) .weather-info,
+  .navbar.navbar-rtl .weather-info,
+  .navbar[dir="rtl"] .weather-info {
+    flex-direction: column;
+    text-align: right;
+  }
+  
+  /* Profil : en RTL l’ordre va vers la gauche (avatar à droite → nom → flèche à gauche) */
+  :host-context(html[lang="ar"]) .profile,
+  :host-context(html[dir="rtl"]) .profile,
+  .navbar.navbar-rtl .profile,
+  .navbar[dir="rtl"] .profile {
+    flex-direction: row-reverse !important;
+    direction: rtl !important;
+    text-align: right !important;
+  }
+  
+  :host-context(html[lang="ar"]) .profile .name,
+  :host-context(html[dir="rtl"]) .profile .name,
+  .navbar.navbar-rtl .profile .name,
+  .navbar[dir="rtl"] .profile .name {
+    text-align: right;
+  }
+  
+  :host-context(html[lang="ar"]) .lang-dropdown,
+  :host-context(html[dir="rtl"]) .lang-dropdown,
+  .navbar.navbar-rtl .lang-dropdown,
+  .navbar[dir="rtl"] .lang-dropdown {
+    right: auto !important;
+    left: 0 !important;
+    direction: rtl !important;
+    text-align: right;
+  }
+  
+  :host-context(html[lang="ar"]) .lang-dropdown .lang-item,
+  :host-context(html[dir="rtl"]) .lang-dropdown .lang-item,
+  .navbar.navbar-rtl .lang-dropdown .lang-item,
+  .navbar[dir="rtl"] .lang-dropdown .lang-item {
+    flex-direction: row-reverse !important;
+    direction: rtl !important;
+    text-align: right;
+  }
+  
+  :host-context(html[lang="ar"]) .profile-dropdown,
+  :host-context(html[dir="rtl"]) .profile-dropdown,
+  .navbar.navbar-rtl .profile-dropdown,
+  .navbar[dir="rtl"] .profile-dropdown {
+    right: auto !important;
+    left: 0 !important;
+    direction: rtl !important;
+    text-align: right;
+  }
+  
+  :host-context(html[lang="ar"]) .profile-dropdown .dropdown-item,
+  :host-context(html[dir="rtl"]) .profile-dropdown .dropdown-item,
+  .navbar.navbar-rtl .profile-dropdown .dropdown-item,
+  .navbar.navbar-rtl .dropdown-item,
+  .navbar[dir="rtl"] .profile-dropdown .dropdown-item,
+  .navbar[dir="rtl"] .dropdown-item {
+    flex-direction: row-reverse !important;
+    direction: rtl !important;
+    text-align: right;
+  }
+  
+  @media (max-width: 768px) {
+    :host-context(html[lang="ar"]) .navbar-left,
+    :host-context(html[dir="rtl"]) .navbar-left,
+    .navbar.navbar-rtl .navbar-left,
+    .navbar[dir="rtl"] .navbar-left {
+      margin-left: 0 !important;
+      margin-right: 48px !important;
+    }
+  
+    :host-context(html[lang="ar"]) .profile-dropdown,
+    :host-context(html[dir="rtl"]) .profile-dropdown,
+    .navbar.navbar-rtl .profile-dropdown,
+    .navbar[dir="rtl"] .profile-dropdown {
+      right: auto !important;
+      left: -8px !important;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    :host-context(html[lang="ar"]) .navbar-left,
+    :host-context(html[dir="rtl"]) .navbar-left,
+    .navbar.navbar-rtl .navbar-left,
+    .navbar[dir="rtl"] .navbar-left {
+      margin-right: 40px !important;
+    }
+  }
+  
